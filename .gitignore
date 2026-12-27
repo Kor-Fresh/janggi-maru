@@ -1,0 +1,12 @@
+/target/
+/output/*
+!/output/.gitkeep
+/shots/
+/*.jangi
+/.vscode/
+/.idea/
+/.env
+
+# 내부 분석과 조사 기록
+/MECHANICS.md
+/mechanics.json
