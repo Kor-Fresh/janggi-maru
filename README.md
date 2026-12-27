@@ -1,10 +1,10 @@
-# 장기마루 · 카카오장기 점수 규칙으로 즐기는 한국 장기
+# 장기마루 · 오픈소스 한국 장기 게임
 
 **[Windows x64 실행파일 바로 받기 ↓](https://github.com/Kor-Fresh/janggi-maru/releases/latest/download/JanggiMaru.exe)**　·　[릴리스 내역과 파일 검증값](https://github.com/Kor-Fresh/janggi-maru/releases/latest)　·　[사용 설명서](docs/guide.md)
 
-장기마루는 **카카오장기 방식의 점수 규칙을 기본으로 적용**한 Windows용 장기 게임이자 **장기도우미**입니다. 컴퓨터와 한 판 두고, 놓친 수를 복기하고, 묘수를 연습해 보세요. 한 PC에서 두 사람이 번갈아 두거나 서로 다른 기력의 AI끼리 대국하는 모습도 볼 수 있습니다.
+장기마루는 **[GNU GPL v3](LICENSE)로 배포하는 오픈소스 장기 게임**입니다. **카카오장기 방식의 점수 규칙**을 기본으로 적용합니다. Windows에서 컴퓨터와 한 판 두고, 놓친 수를 복기하고, 묘수를 연습하는 장기도우미로 활용해 보세요. 한 PC에서 두 사람이 번갈아 두거나 서로 다른 기력의 AI끼리 대국하는 모습도 볼 수 있습니다.
 
-**[장기마루 소스 코드](src)와 [빌드 방법](docs/development.md)을 공개합니다.** 스톡피시(Stockfish) 기반 **오픈소스 장기 엔진 [Fairy-Stockfish](https://github.com/fairy-stockfish/Fairy-Stockfish)**와 장기용 신경망을 실행파일에 담아 별도 설치 없이 오프라인에서 대국할 수 있습니다.
+스톡피시(Stockfish) 기반 장기 엔진 [Fairy-Stockfish](https://github.com/fairy-stockfish/Fairy-Stockfish)와 장기용 신경망을 실행파일에 담아 별도 설치 없이 오프라인에서 대국할 수 있습니다.
 
 ![장기마루에서 초가 중급 컴퓨터 한과 대국하는 화면](docs/janggi-maru.png)
 
@@ -55,7 +55,13 @@ Windows x64에서 Rust MSVC, C++ 빌드 도구, Windows SDK를 준비한 뒤 프
 
 첫 빌드에는 의존성과 공식 엔진을 받기 위한 네트워크가 필요합니다. 결과물은 `output/장기마루.exe`입니다. 배포용 파일명은 `JanggiMaru.exe`입니다.
 
-- [빌드와 단독 실행 검증](docs/development.md) · [음원과 이용 조건](docs/sound.md)
+- [장기마루 소스 코드](src) · [빌드와 단독 실행 검증](docs/development.md)
+
+## 라이선스
+
+장기마루 자체 소스 코드는 **GNU General Public License v3.0 only** (`GPL-3.0-only`)로 배포합니다. [라이선스 전문](LICENSE)의 조건에 따라 사용·수정·재배포할 수 있습니다. 외부 엔진과 음원 등에는 각각의 이용 조건이 적용됩니다.
+
+- [음원 출처와 이용 조건](docs/sound.md)
 - [Fairy-Stockfish 14.0.1 XQ](https://github.com/fairy-stockfish/Fairy-Stockfish/releases/tag/fairy_sf_14_0_1_xq) · Fabian Fichter 및 기여자 · GNU GPL v3. 앱의 **F1 → 엔진 소스·라이선스 저장**에서 엔진 원본 소스, 신경망, 저작자 목록과 라이선스를 저장할 수 있습니다.
 
-**Janggi Maru** is an offline Korean chess (Janggi) game for Windows x64 with Fairy-Stockfish AI, local two-player games, match replay, puzzles and a position editor. The interface is in Korean.
+**Janggi Maru** is an open-source Korean chess (Janggi) game for Windows x64, licensed under GPL-3.0-only. It supports offline play with Fairy-Stockfish AI, local two-player games, match replay, puzzles and a position editor. The interface is in Korean.
