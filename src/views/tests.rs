@@ -511,7 +511,21 @@ fn sound_dialog_fits_small_window_and_preview_is_temporary() {
     {
         assert!(Rect::from_min_size(Pos2::ZERO, size).contains_rect(control(&output, text)));
     }
+    choose(&ctx, &mut app, Track::Rain.label());
+    choose(&ctx, &mut app, "닫기");
+    assert!(
+        matches!(audio.try_iter().last(), Some(SoundEvent::Configure(s)) if s.background && s.track == Track::Rain)
+    );
+    click(&ctx, &mut app, 983., 34.);
+    choose(&ctx, &mut app, "배경음");
+    assert!(!app.sound.settings().background);
+    choose(&ctx, &mut app, Track::Rain.label());
+    assert!(app.sound.settings().background);
     choose(&ctx, &mut app, Track::Gugak.label());
+    assert!(
+        matches!(audio.try_iter().last(), Some(SoundEvent::Configure(s)) if s.background && s.track == Track::Gugak)
+    );
+    choose(&ctx, &mut app, "배경음");
     choose(&ctx, &mut app, "미리 듣기");
     assert!(app.sound.previewing());
     assert!(!app.sound.settings().background);

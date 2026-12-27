@@ -153,6 +153,22 @@ mod tests {
                 .iter()
                 .chain(&pcm[end - 3200..])
                 .any(|s| s.unsigned_abs() > 10));
+
+            // 기본 볼륨으로 실제 음원을 섞어 페이드인 이후의 출력도 확인한다.
+            let mut mixer = crate::sound::Mixer::new(48_000);
+            mixer.handle(Event::Configure(Settings {
+                background: true,
+                track,
+                ..Settings::default()
+            }));
+            mixer.handle(Event::Loaded(track, pcm));
+            assert!(!mixer.silent());
+            for _ in 0..72_000 {
+                mixer.sample();
+            }
+            let power: f32 = (0..48_000).map(|_| mixer.sample().powi(2)).sum();
+            let rms = (power / 48_000.).sqrt();
+            assert!(rms > 0.001, "{track:?} 출력 부족 {rms}");
         }
     }
 

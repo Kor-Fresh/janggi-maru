@@ -91,6 +91,10 @@ impl Desktop {
             && self.sound.available();
         let (text, symbol) = if playing {
             ("정지", Icon::Pause)
+        } else if settings.muted {
+            ("음소거 중", Icon::Sound)
+        } else if settings.background_volume == 0 {
+            ("볼륨 0%", Icon::Sound)
         } else if audible && settings.background {
             ("재생 중", Icon::Sound)
         } else {
@@ -138,9 +142,7 @@ impl Desktop {
                 });
                 if response.clicked() {
                     settings.track = track;
-                    if track == Track::None {
-                        settings.background = false;
-                    }
+                    settings.background = track != Track::None;
                 }
             }
         }
